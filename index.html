@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>An Nhiên - Quản lý Gội Đầu Dưỡng Sinh & Spa</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#e8e5b0",
+                        "secondary": "#616036",
+                        "surface-container-low": "#f5f3f3",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#085058",
+                        "tertiary-container": "#86c1ca",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "primary-container": "#9dbebb",
+                        "tertiary-fixed-dim": "#95d0d9",
+                        "inverse-on-surface": "#f2f0f0",
+                        "surface-dim": "#dbdad9",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#b1edf5",
+                        "on-primary-fixed": "#00201e",
+                        "secondary-container": "#e5e2ad",
+                        "surface-variant": "#e4e2e2",
+                        "secondary-fixed-dim": "#cbc996",
+                        "on-primary-fixed-variant": "#2d4c4a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#456462",
+                        "on-secondary-container": "#66653a",
+                        "inverse-primary": "#accdca",
+                        "surface-container-high": "#e9e8e7",
+                        "inverse-surface": "#303031",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#054f56",
+                        "surface": "#fbf9f9",
+                        "on-tertiary-fixed": "#001f23",
+                        "surface-bright": "#fbf9f9",
+                        "background": "#fbf9f9",
+                        "surface-tint": "#456462",
+                        "outline-variant": "#c1c8c6",
+                        "on-surface-variant": "#414847",
+                        "on-error-container": "#93000a",
+                        "outline": "#717877",
+                        "tertiary": "#29676e",
+                        "surface-container": "#efeded",
+                        "on-secondary-fixed-variant": "#494821",
+                        "primary-fixed-dim": "#accdca",
+                        "on-background": "#1b1c1c",
+                        "on-secondary-fixed": "#1d1d00",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#2f4e4c",
+                        "surface-container-highest": "#e4e2e2",
+                        "primary-fixed": "#c7e9e6"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "margin-tablet": "24px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "base": "4px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: max(884px, 100dvh);
+        }
+
+        .bento-card, .bento-item {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        .bento-card:active {
+            transform: scale(0.98);
+        }
+
+        .bento-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(70, 129, 137, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(157, 190, 187, 0.3);
+        }
+
+        .custom-shadow {
+            box-shadow: 0 4px 12px rgba(70, 129, 137, 0.04);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .active-nav .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-24">
+    <!-- TopAppBar -->
+    <header class="w-full top-0 sticky z-50 bg-surface shadow-sm flex items-center justify-between px-margin-mobile py-sm border-b border-outline-variant/20">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-2xl">spa</span>
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">An Nhiên Spa</h1>
+        </div>
+        <div class="flex items-center gap-2">
+            <!-- Reset Button -->
+            <button onclick="resetAllData()" class="px-3 py-1.5 bg-error-container/20 text-error hover:bg-error-container/40 rounded-full transition-all duration-200 flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider" title="Xóa toàn bộ số liệu về số 0">
+                <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+                <span>Reset</span>
+            </button>
+            <button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors duration-200">
+                <span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="px-margin-mobile mt-lg max-w-lg mx-auto md:max-w-2xl">
+        <!-- ==================== PAGE: TRANG CHỦ ==================== -->
+        <section id="page-home" class="space-y-lg animate-fade-in">
+            <!-- Welcome & Date -->
+            <div class="flex justify-between items-end">
+                <div>
+                    <p class="font-label-md text-label-md text-primary uppercase tracking-widest mb-1" id="current-date">--/--/----</p>
+                    <h2 class="font-display text-display text-on-surface leading-none">Chào buổi sáng!</h2>
+                </div>
+            </div>
+
+            <!-- Spa Visual banner -->
+            <div class="overflow-hidden rounded-xl shadow-sm border border-outline-variant/30">
+                <img alt="Thương hiệu Ngọc Ánh" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8yGbgo5lqTO_GcyVh1Hk4tDDZsXZQtEF8BP1SmWqIU0CSqc9Yg4Exc3jrQ2OIQFews5RHXpNziDdFoc4cQTNckd84y4usgmfdLALxVpzJ6Gy0BkDJ2IycmlcX8mJVKNrxu1xgg06JSjd6jE_3So7PC1rQT4gJ7VENaNscm4vDhC3XSETaUVFhuSBqctX5hmZLZNxAT1RiPcyfK3nYQ4wquRhl8MILbl4jcjtQeFxU712VNc4ygrucRkt2sNEIwgIcpjuPqiiRFQ" />
+            </div>
+
+            <!-- Motivational Quote Bento Card -->
+            <div class="relative overflow-hidden rounded-xl p-lg bg-primary-container text-on-primary-container shadow-sm border border-outline-variant/30">
+                <div class="absolute -right-4 -top-4 opacity-10">
+                    <span class="material-symbols-outlined text-[120px]">format_quote</span>
+                </div>
+                <p class="font-headline-md text-headline-md italic mb-2 leading-tight" id="quote-text">"Vẻ đẹp bắt đầu từ khoảnh khắc bạn quyết định là chính mình."</p>
+                <p class="font-label-md text-label-md opacity-80" id="quote-author">— Coco Chanel</p>
+            </div>
+
+            <!-- Dashboard Stats Bento Grid -->
+            <div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-md">Doanh thu tháng này</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+                    <!-- Revenue Card -->
+                    <div class="bento-card col-span-2 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-32">
+                        <div class="flex justify-between items-start">
+                            <span class="font-label-md text-label-md text-on-surface-variant">Doanh thu</span>
+                            <span class="material-symbols-outlined text-primary bg-primary-fixed p-1 rounded-lg">payments</span>
+                        </div>
+                        <div class="mt-auto">
+                            <span class="font-headline-lg text-headline-lg text-primary block font-bold" id="dash-revenue">0đ</span>
+                            <span class="text-[10px] text-primary/80 font-bold block" id="dash-revenue-sub">+0% so với tháng trước</span>
+                        </div>
+                    </div>
+                    <!-- Profit Card -->
+                    <div class="bento-card col-span-2 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-32">
+                        <div class="flex justify-between items-start">
+                            <span class="font-label-md text-label-md text-on-surface-variant">Lợi nhuận ròng</span>
+                            <span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-1 rounded-lg">account_balance_wallet</span>
+                        </div>
+                        <div class="mt-auto">
+                            <span class="font-headline-lg text-headline-lg text-tertiary block font-bold" id="dash-profit">0đ</span>
+                            <span class="text-[10px] text-tertiary/80 font-bold block" id="dash-profit-margin">0% Biên độ</span>
+                        </div>
+                    </div>
+                    <!-- Products Sold -->
+                    <div class="bento-card col-span-1 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-32">
+                        <div class="flex justify-between items-start">
+                            <span class="font-label-md text-label-md text-on-surface-variant text-xs">Sản phẩm</span>
+                            <span class="material-symbols-outlined text-secondary bg-secondary-fixed p-1 rounded-lg">inventory_2</span>
+                        </div>
+                        <div class="mt-auto">
+                            <span class="font-headline-lg text-headline-lg text-secondary block font-bold" id="dash-products-sold">0</span>
+                            <span class="font-label-md text-label-md text-on-surface-variant text-[10px]">đã bán</span>
+                        </div>
+                    </div>
+                    <!-- Services/Combos Sold -->
+                    <div class="bento-card col-span-1 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-32">
+                        <div class="flex justify-between items-start">
+                            <span class="font-label-md text-label-md text-on-surface-variant text-xs">Dịch vụ</span>
+                            <span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-1 rounded-lg">featured_play_list</span>
+                        </div>
+                        <div class="mt-auto">
+                            <span class="font-headline-lg text-headline-lg text-tertiary block font-bold" id="dash-combos-sold">0</span>
+                            <span class="font-label-md text-label-md text-on-surface-variant text-[10px]">đã bán</span>
+                        </div>
+                    </div>
+                    <!-- Total Orders -->
+                    <div class="bento-card col-span-2 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-32">
+                        <div class="flex justify-between items-start">
+                            <span class="font-label-md text-label-md text-on-surface-variant">Tổng đơn hàng</span>
+                            <span class="material-symbols-outlined text-on-tertiary-container bg-tertiary-container p-1 rounded-lg">shopping_bag</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="font-headline-lg text-headline-lg text-on-surface font-bold" id="dash-orders">0 đơn</span>
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full border-2 border-white bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBzZ68wjLE_o_oHH5helZ9243-Cmac7rpAYzzTGQMNNga5k2Pu55hDPA1bPR2lTUc0wP-YEUpaBFA5bJfQA0Pt97hMvsIsoIYSt3ig0TYYaWNMekbJjYvWt1M8oajGhyycF4mQt5diK3CUpqXY81riOiy8Xh_IB_jMaDM03mwKtd9fxQF0E9pmudLwyXPzqqWpaiCQ-Otl7s-CPjI-NXdYRynNXMx5oXLEhMnLA2vjC4Ics4QSowLCJQycc_QZk4pXqEG7j7zhwfw')"></div>
+                                <div class="w-8 h-8 rounded-full border-2 border-white bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQtsDUOQy5B9-qq-gQmfR6jDsNiKfpnhQMCfNfp42ZlI5dJQjmk8P7WJHW3bpFT919CDsyEnhfi4SKMi5eZboTpmJiew4bXGZfJlmu-3wdVhaiwQNyiMJF7mgClozv9S7ruvQcWepUDHyeIIBis0ayYeaHwKpcX1mCMH5Jxh-B6sP-oJIwDhFDTbtHV7S6670E4ZfYECWwxsYioIbgnhGLpsN6VWMyWJ0MAacDw2RFpep5RXojSXgdkS1FfVOCs92UoSNeGgUFYw')"></div>
+                                <div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+12</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Service Card -->
+            <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/30">
+                <div class="h-40 w-full bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAONctXvmKWOHXTT08i5BKJ-LQEyFr81pSkyRKX2RMq3itPFXJpl0g7xHGGUoLTKv9IETch1TX8XjQrvYu4bi1ZWq5_1h2xMAJFFMT2q4tEJYoNpkh1-csmqe49LsAxGRvAMF0HvWV4-c0IfN5eKBUs7MQG5YLgMu4qdu9sjmS7G-F5sv5IAxfpqaCRugH1HHhxqDjKTyFmbbkuHjFOEQrjYEeLJZ--d9OUWAgqHnO7-jiz_oezqWoxQbdjkyYTCNXO2rvhO9p6DQ')">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-md">
+                        <span class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full uppercase">Dịch vụ nổi bật</span>
+                    </div>
+                </div>
+                <div class="p-md">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Gội Đầu Thảo Dược 60p</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-4">Kết hợp massage cổ vai gáy và tinh dầu tự nhiên giúp xua tan mệt mỏi.</p>
+                    <button onclick="showPage('sales')" class="w-full py-3 bg-primary text-on-primary rounded-full font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors">
+                        Mở Bán Hàng Ngay
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: SẢN PHẨM / DỊCH VỤ ==================== -->
+        <section id="page-products" class="space-y-lg animate-fade-in hidden">
+            <!-- Form Section -->
+            <section class="glass-card p-lg rounded-xl shadow-sm">
+                <div class="flex items-center justify-between mb-lg">
+                    <div class="w-full">
+                        <h2 class="font-headline-md text-headline-md text-primary mb-md font-bold">Thêm mặt hàng mới</h2>
+                        <div class="grid grid-cols-2 p-1 bg-surface-container-low rounded-xl ring-1 ring-outline-variant/30">
+                            <button id="tab-product" onclick="toggleForm(false)" class="py-2 rounded-lg font-label-md text-label-md transition-all bg-primary text-on-primary shadow-sm" type="button">Sản phẩm</button>
+                            <button id="tab-combo" onclick="toggleForm(true)" class="py-2 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-variant/50" type="button">Dịch vụ</button>
+                        </div>
+                    </div>
+                </div>
+                <form class="space-y-md" id="main-form">
+                    <!-- Name Input -->
+                    <div class="space-y-base">
+                        <label class="font-label-md text-label-md text-on-surface-variant ml-1" for="name">Tên hiển thị</label>
+                        <input class="w-full bg-surface border-none ring-1 ring-outline-variant/30 focus:ring-primary rounded-lg p-md text-body-md" id="name" placeholder="VD: Gội đầu dưỡng sinh" type="text" required>
+                    </div>
+                    <!-- Product Only Fields -->
+                    <div class="grid grid-cols-2 gap-md animate-fade-in" id="product-fields">
+                        <div class="space-y-base">
+                            <label class="font-label-md text-label-md text-on-surface-variant ml-1" for="import-price">Giá nhập (đ)</label>
+                            <input class="w-full bg-surface border-none ring-1 ring-outline-variant/30 focus:ring-primary rounded-lg p-md text-body-md" id="import-price" oninput="calculateProfit()" placeholder="0" type="number">
+                        </div>
+                        <div class="space-y-base">
+                            <label class="font-label-md text-label-md text-on-surface-variant ml-1" for="stock">Tồn kho</label>
+                            <input class="w-full bg-surface border-none ring-1 ring-outline-variant/30 focus:ring-primary rounded-lg p-md text-body-md" id="stock" placeholder="0" type="number">
+                        </div>
+                    </div>
+                    <!-- Common Selling Price -->
+                    <div class="space-y-base">
+                        <label class="font-label-md text-label-md text-on-surface-variant ml-1" for="selling-price">Giá bán (đ)</label>
+                        <input class="w-full bg-surface border-none ring-1 ring-outline-variant/30 focus:ring-primary rounded-lg p-md text-body-md" id="selling-price" oninput="calculateProfit()" placeholder="0" type="number" required>
+                    </div>
+                    <!-- Calculated Profit Display -->
+                    <div class="bg-secondary-fixed/30 p-md rounded-xl flex justify-between items-center border border-secondary-fixed/50">
+                        <span class="font-label-md text-label-md text-secondary">Lợi nhuận dự kiến:</span>
+                        <span class="font-headline-md text-headline-md text-secondary font-bold" id="profit-display">0đ</span>
+                    </div>
+                    <button class="w-full bg-primary text-on-primary font-headline-md text-headline-md py-md rounded-full shadow-md active:scale-95 transition-all flex items-center justify-center gap-2" onclick="addItem()" type="button">
+                        <span class="material-symbols-outlined">add_circle</span>
+                        Lưu vào danh sách
+                    </button>
+                </form>
+            </section>
+
+            <!-- List Section -->
+            <div>
+                <div class="flex items-center justify-between mb-md">
+                    <h3 class="font-headline-md text-headline-md text-on-surface font-bold">Danh sách mặt hàng</h3>
+                    <span class="font-label-md text-label-md bg-primary-container/20 text-primary px-3 py-1 rounded-full font-bold" id="item-count">0 mục</span>
+                </div>
+                <div class="space-y-md" id="items-list">
+                    <!-- Empty State -->
+                    <div class="flex flex-col items-center justify-center py-xl text-outline opacity-60 bg-white rounded-xl border border-outline-variant/20" id="empty-state">
+                        <span class="material-symbols-outlined text-5xl mb-sm">inventory_2</span>
+                        <p class="font-body-md text-body-md font-semibold">Chưa có sản phẩm hoặc combo nào</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: BÁN HÀNG ==================== -->
+        <section id="page-sales" class="space-y-lg animate-fade-in hidden">
+            <!-- Welcome & Date Section -->
+            <section class="flex justify-between items-end">
+                <div>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">Bán hàng hôm nay</h2>
+                </div>
+                <div class="text-right">
+                    <span class="font-body-md text-body-md text-primary bg-primary-fixed px-3 py-1 rounded-full font-bold" id="sales-current-date">--/--/----</span>
+                </div>
+            </section>
+
+            <!-- Sales Catalog & Cart Section -->
+            <section class="space-y-md">
+                <div class="glass-card p-md rounded-xl space-y-md shadow-sm">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-primary">shopping_basket</span>
+                        <span class="font-headline-md text-headline-md text-on-surface font-bold">Chọn sản phẩm & dịch vụ</span>
+                    </div>
+                    
+                    <!-- POS Catalog Filters -->
+                    <div class="flex gap-2 border-b border-outline-variant/30 pb-2">
+                        <button onclick="filterSalesCatalog('all')" id="filter-sales-all" class="px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-xs font-semibold">Tất cả</button>
+                        <button onclick="filterSalesCatalog('Sản phẩm')" id="filter-sales-prod" class="px-4 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-xs font-semibold">Sản phẩm</button>
+                        <button onclick="filterSalesCatalog('Dịch vụ')" id="filter-sales-serv" class="px-4 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-xs font-semibold">Dịch vụ</button>
+                    </div>
+
+                    <!-- Catalog Items Scroll Grid -->
+                    <div class="space-y-3 max-h-[300px] overflow-y-auto pr-1" id="sales-catalog-list">
+                        <!-- Seeded by JS -->
+                    </div>
+                    
+                    <button onclick="checkoutSales()" class="w-full bg-primary text-on-primary py-4 rounded-full font-headline-md text-headline-md shadow-lg shadow-primary/20 hover:bg-primary/90 active:scale-95 transition-all flex items-center justify-center gap-2 mt-4 font-bold">
+                        <span class="material-symbols-outlined">check_circle</span>
+                        Xác nhận bán
+                    </button>
+                </div>
+            </section>
+
+            <!-- Summary Section: Statistics Bento -->
+            <section class="grid grid-cols-2 gap-md">
+                <div class="bento-item bg-tertiary-container/20 p-md rounded-xl border border-tertiary/10">
+                    <p class="text-on-tertiary-container font-label-md text-label-md mb-1">Doanh thu hôm nay</p>
+                    <p class="text-on-tertiary-container font-headline-lg text-headline-lg font-bold" id="today-revenue">0đ</p>
+                </div>
+                <div class="bento-item bg-secondary-container/20 p-md rounded-xl border border-secondary/10">
+                    <p class="text-on-secondary-container font-label-md text-label-md mb-1">Lợi nhuận hôm nay</p>
+                    <p class="text-on-secondary-container font-headline-lg text-headline-lg font-bold" id="today-profit">0đ</p>
+                </div>
+            </section>
+
+            <!-- Recent Sales List -->
+            <section class="space-y-md">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-headline-md text-headline-md text-on-surface font-bold">Đã bán hôm nay</h3>
+                    <span class="bg-surface-container-high text-on-surface-variant text-label-md font-label-md px-3 py-1 rounded-full font-bold" id="sales-count">0 đơn</span>
+                </div>
+                
+                <div class="space-y-sm" id="today-sales-list">
+                    <!-- Empty State -->
+                    <div class="text-center py-10 opacity-40 bg-white rounded-xl border border-outline-variant/20" id="sales-empty-state">
+                        <span class="material-symbols-outlined text-4xl mb-2">receipt_long</span>
+                        <p class="font-body-md font-semibold">Chưa có đơn hàng nào hôm nay</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ==================== PAGE: LỊCH SỬ ==================== -->
+        <section id="page-history" class="space-y-lg animate-fade-in hidden">
+            <!-- Year Overview -->
+            <section>
+                <div class="flex items-center justify-between mb-md">
+                    <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Tổng quan doanh thu 2026</h2>
+                    <span class="text-label-md font-label-md text-primary bg-primary-fixed px-3 py-1 rounded-full font-bold">Tất cả</span>
+                </div>
+                <div class="grid grid-cols-2 gap-md">
+                    <div class="bg-white p-md rounded-xl border border-outline-variant/30 custom-shadow">
+                        <p class="text-label-md font-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Tổng doanh thu</p>
+                        <p class="font-headline-lg text-headline-lg text-primary font-bold" id="history-total-revenue">0đ</p>
+                    </div>
+                    <div class="bg-white p-md rounded-xl border border-outline-variant/30 custom-shadow">
+                        <p class="text-label-md font-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Lợi nhuận ròng</p>
+                        <p class="font-headline-lg text-headline-lg text-tertiary font-bold" id="history-total-profit">0đ</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Monthly Performance List -->
+            <section>
+                <div class="flex items-center justify-between mb-md">
+                    <h3 class="font-headline-md text-headline-md text-on-surface font-bold">Lịch sử hiệu suất tháng</h3>
+                </div>
+                <div class="space-y-md" id="history-months-list">
+                    <!-- Dynamic Month performance rows seeded by JS -->
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface border-t border-outline-variant/30 shadow-[0_-4px_12px_rgba(70,129,137,0.06)] flex justify-around items-center h-16 px-2">
+        <button id="nav-home" onclick="showPage('home')" class="flex flex-col items-center justify-center p-2 rounded-full px-4 py-1 transition-transform active:scale-90 bg-secondary-container text-on-secondary-container active-nav">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="font-label-md text-label-md">Trang chủ</span>
+        </button>
+        <button id="nav-products" onclick="showPage('products')" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 active:scale-90 transition-transform rounded-full px-4 py-1">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-label-md text-label-md">Sản phẩm</span>
+        </button>
+        <button id="nav-sales" onclick="showPage('sales')" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 active:scale-90 transition-transform rounded-full px-4 py-1">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            <span class="font-label-md text-label-md">Bán hàng</span>
+        </button>
+        <button id="nav-history" onclick="showPage('history')" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 active:scale-90 transition-transform rounded-full px-4 py-1">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-md text-label-md">Lịch sử</span>
+        </button>
+    </nav>
+
+    <!-- JS Logic -->
+    <script>
+        // Default seed data if localStorage is empty
+        const defaultItems = [
+            { id: 101, name: "Gội đầu thảo dược 60p", sellingPrice: 150000, importPrice: 30000, stock: 'N/A', type: 'Dịch vụ', profit: 120000 },
+            { id: 102, name: "Massage cổ vai gáy 30p", sellingPrice: 200000, importPrice: 40000, stock: 'N/A', type: 'Dịch vụ', profit: 160000 },
+            { id: 103, name: "Combo An Nhiên Trị Liệu", sellingPrice: 350000, importPrice: 80000, stock: 'N/A', type: 'Dịch vụ', profit: 270000 },
+            { id: 104, name: "Dầu gội bưởi bồ kết 250ml", sellingPrice: 120000, importPrice: 70000, stock: 15, type: 'Sản phẩm', profit: 50000 },
+            { id: 105, name: "Tinh dầu dưỡng tóc 50ml", sellingPrice: 180000, importPrice: 110000, stock: 8, type: 'Sản phẩm', profit: 70000 }
+        ];
+
+        const defaultSales = [
+            { id: 201, itemId: 101, name: "Gội đầu thảo dược 60p", qty: 2, revenue: 300000, profit: 240000, type: "Dịch vụ", time: "10:30", date: new Date().toLocaleDateString('vi-VN') },
+            { id: 202, itemId: 104, name: "Dầu gội bưởi bồ kết 250ml", qty: 1, revenue: 120000, profit: 50000, type: "Sản phẩm", time: "11:15", date: new Date().toLocaleDateString('vi-VN') },
+            { id: 203, itemId: 102, name: "Massage cổ vai gáy 30p", qty: 3, revenue: 600000, profit: 480000, type: "Dịch vụ", time: "14:00", date: "15/5/2026" },
+            { id: 204, itemId: 105, name: "Tinh dầu dưỡng tóc 50ml", qty: 2, revenue: 360000, profit: 140000, type: "Sản phẩm", time: "16:30", date: "20/5/2026" },
+            { id: 205, itemId: 103, name: "Combo An Nhiên Trị Liệu", qty: 3, revenue: 1050000, profit: 810000, type: "Dịch vụ", time: "09:00", date: "10/4/2026" }
+        ];
+
+        // Global State
+        let items = JSON.parse(localStorage.getItem('items'));
+        let sales = JSON.parse(localStorage.getItem('sales'));
+
+        // If data is null in localStorage (first load ever), load defaults
+        if (items === null) {
+            items = defaultItems;
+            localStorage.setItem('items', JSON.stringify(items));
+        }
+        if (sales === null) {
+            sales = defaultSales;
+            localStorage.setItem('sales', JSON.stringify(sales));
+        }
+
+        // Cart state for the Sales page
+        let cart = {}; // maps itemId -> quantity
+        let currentSalesFilter = 'all';
+        let isCombo = false;
+
+        // Quotes Array
+        const quotes = [
+            { text: "Vẻ đẹp bắt đầu từ khoảnh khắc bạn quyết định là chính mình.", author: "Coco Chanel" },
+            { text: "Hạnh phúc là hơi thở của tâm hồn thư thái.", author: "Khuyết danh" },
+            { text: "Hãy để mái tóc của bạn là chiếc vương miện tự nhiên đẹp nhất.", author: "Khuyết danh" },
+            { text: "Thư giãn là khởi đầu của sự hồi sinh năng lượng cơ thể.", author: "Tục ngữ" },
+            { text: "Chăm sóc bản thân là cách tốt nhất tôn trọng cơ thể bạn.", author: "Khuyết danh" }
+        ];
+
+        // Helper: Format Currency VNĐ
+        function formatVNĐ(amount) {
+            return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
+        }
+
+        // Set random quote
+        function setRandomQuote() {
+            const quote = quotes[Math.floor(Math.random() * quotes.length)];
+            const textEl = document.getElementById('quote-text');
+            const authEl = document.getElementById('quote-author');
+            if (textEl) textEl.innerText = `"${quote.text}"`;
+            if (authEl) authEl.innerText = `— ${quote.author}`;
+        }
+
+        // Date Display
+        function updateDates() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = now.toLocaleDateString('vi-VN', options);
+            
+            const curDateEl = document.getElementById('current-date');
+            const salesDateEl = document.getElementById('sales-current-date');
+            
+            if (curDateEl) curDateEl.innerText = formattedDate;
+            if (salesDateEl) salesDateEl.innerText = now.toLocaleDateString('vi-VN');
+        }
+
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-products').classList.add('hidden');
+            document.getElementById('page-sales').classList.add('hidden');
+            document.getElementById('page-history').classList.add('hidden');
+            
+            // Show current page
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            
+            // Update Navigation Menu Styles
+            const navs = ['home', 'products', 'sales', 'history'];
+            navs.forEach(nav => {
+                const btn = document.getElementById('nav-' + nav);
+                if (btn) {
+                    if (nav === pageId) {
+                        btn.className = "flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 transition-all duration-200 active:scale-90 active-nav font-bold";
+                        const span = btn.querySelector('.material-symbols-outlined');
+                        if (span) span.style.fontVariationSettings = "'FILL' 1";
+                    } else {
+                        btn.className = "flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 active:scale-90 transition-transform rounded-full px-4 py-1";
+                        const span = btn.querySelector('.material-symbols-outlined');
+                        if (span) span.style.fontVariationSettings = "'FILL' 0";
+                    }
+                }
+            });
+
+            // Initialize cart quantities to 0 if we opened sales page
+            if (pageId === 'sales') {
+                resetCart();
+            }
+
+            // Sync and render everything for current page view
+            renderAll();
+        }
+
+        // Save states to localStorage
+        function saveData() {
+            localStorage.setItem('items', JSON.stringify(items));
+            localStorage.setItem('sales', JSON.stringify(sales));
+        }
+
+        // Reset Cart
+        function resetCart() {
+            cart = {};
+            items.forEach(item => {
+                cart[item.id] = 0;
+            });
+        }
+
+        // Profit Preview calculation in Product Form
+        function calculateProfit() {
+            const importPrice = parseFloat(document.getElementById('import-price').value) || 0;
+            const sellingPrice = parseFloat(document.getElementById('selling-price').value) || 0;
+            const display = document.getElementById('profit-display');
+
+            let profit = 0;
+            if (isCombo) {
+                profit = sellingPrice;
+            } else {
+                profit = sellingPrice - importPrice;
+            }
+
+            if (display) display.innerText = formatVNĐ(profit);
+            return profit;
+        }
+
+        // Toggle Product Form type
+        function toggleForm(checked) {
+            isCombo = checked;
+            const productFields = document.getElementById('product-fields');
+            const tabProduct = document.getElementById('tab-product');
+            const tabCombo = document.getElementById('tab-combo');
+
+            if (isCombo) {
+                if (productFields) productFields.classList.add('hidden');
+                tabProduct.className = "py-2 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-variant/50";
+                tabCombo.className = "py-2 rounded-lg font-label-md text-label-md transition-all bg-primary text-on-primary shadow-sm";
+            } else {
+                if (productFields) productFields.classList.remove('hidden');
+                tabProduct.className = "py-2 rounded-lg font-label-md text-label-md transition-all bg-primary text-on-primary shadow-sm";
+                tabCombo.className = "py-2 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-variant/50";
+            }
+            calculateProfit();
+        }
+
+        // Add Product Item
+        function addItem() {
+            const nameEl = document.getElementById('name');
+            const sellingPriceEl = document.getElementById('selling-price');
+            const importPriceEl = document.getElementById('import-price');
+            const stockEl = document.getElementById('stock');
+
+            const name = nameEl.value.trim();
+            const sellingPrice = parseFloat(sellingPriceEl.value) || 0;
+            const importPrice = isCombo ? 0 : (parseFloat(importPriceEl.value) || 0);
+            const stock = isCombo ? 'N/A' : (parseInt(stockEl.value) || 0);
+
+            if (!name) {
+                showToast('Vui lòng nhập tên mặt hàng!', 'error');
+                return;
+            }
+            if (sellingPrice <= 0) {
+                showToast('Giá bán phải lớn hơn 0đ!', 'error');
+                return;
+            }
+
+            const item = {
+                id: Date.now(),
+                name,
+                sellingPrice,
+                importPrice,
+                stock,
+                type: isCombo ? 'Dịch vụ' : 'Sản phẩm',
+                profit: isCombo ? sellingPrice : (sellingPrice - importPrice)
+            };
+
+            items.unshift(item);
+            saveData();
+            showToast('Thêm mặt hàng thành công!');
+            
+            // Reset inputs
+            nameEl.value = '';
+            sellingPriceEl.value = '';
+            if (importPriceEl) importPriceEl.value = '';
+            if (stockEl) stockEl.value = '';
+            
+            calculateProfit();
+            renderAll();
+        }
+
+        // Delete Product Item
+        function deleteItem(id) {
+            if (confirm("Bạn có chắc chắn muốn xóa mặt hàng này khỏi danh sách?")) {
+                items = items.filter(i => i.id !== id);
+                saveData();
+                showToast('Đã xóa mặt hàng!');
+                renderAll();
+            }
+        }
+
+        // Cart adjustments
+        function adjustCartQty(itemId, change) {
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+
+            const currentQty = cart[itemId] || 0;
+            const nextQty = currentQty + change;
+
+            if (nextQty < 0) return;
+
+            // Check stock limits for physical products
+            if (item.type === 'Sản phẩm' && change > 0) {
+                if (nextQty > item.stock) {
+                    showToast('Vượt quá số lượng tồn kho trong tiệm!', 'error');
+                    return;
+                }
+            }
+
+            cart[itemId] = nextQty;
+            renderSalesCatalog();
+        }
+
+        // Filter Sales catalog display list
+        function filterSalesCatalog(filterType) {
+            currentSalesFilter = filterType;
+            
+            const btnAll = document.getElementById('filter-sales-all');
+            const btnProd = document.getElementById('filter-sales-prod');
+            const btnServ = document.getElementById('filter-sales-serv');
+            
+            // Set styles
+            btnAll.className = filterType === 'all' ? "px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-xs font-semibold" : "px-4 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-xs font-semibold";
+            btnProd.className = filterType === 'Sản phẩm' ? "px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-xs font-semibold" : "px-4 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-xs font-semibold";
+            btnServ.className = filterType === 'Dịch vụ' ? "px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-xs font-semibold" : "px-4 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-xs font-semibold";
+            
+            renderSalesCatalog();
+        }
+
+        // Checkout sales items in cart
+        function checkoutSales() {
+            const activeCartItems = Object.entries(cart).filter(([id, qty]) => qty > 0);
+            
+            if (activeCartItems.length === 0) {
+                showToast('Chưa chọn sản phẩm hay dịch vụ nào để bán!', 'error');
+                return;
+            }
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            const dateStr = now.toLocaleDateString('vi-VN');
+
+            // Process order transactions
+            activeCartItems.forEach(([idStr, qty]) => {
+                const id = parseInt(idStr);
+                const item = items.find(i => i.id === id);
+                if (!item) return;
+
+                // Deduct stock if product
+                if (item.type === 'Sản phẩm') {
+                    item.stock -= qty;
+                }
+
+                // Add transaction record
+                sales.unshift({
+                    id: Date.now() + Math.random(),
+                    itemId: item.id,
+                    name: item.name,
+                    qty: qty,
+                    revenue: item.sellingPrice * qty,
+                    profit: item.profit * qty,
+                    type: item.type,
+                    time: timeStr,
+                    date: dateStr
+                });
+            });
+
+            // Clean cart
+            resetCart();
+            saveData();
+            
+            // Confetti effect
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            
+            showToast('Thanh toán và tạo hóa đơn thành công!');
+            renderAll();
+        }
+
+        // Refund/Delete Sale item
+        function deleteSale(saleId) {
+            if (confirm("Bạn có chắc chắn muốn hủy đơn hàng này? Tồn kho sản phẩm (nếu có) sẽ được khôi phục.")) {
+                const saleIndex = sales.findIndex(s => s.id === saleId);
+                if (saleIndex > -1) {
+                    const sale = sales[saleIndex];
+                    
+                    // Restore stock if product
+                    if (sale.type === 'Sản phẩm') {
+                        const item = items.find(i => i.id === sale.itemId);
+                        if (item) {
+                            item.stock += sale.qty;
+                        }
+                    }
+
+                    // Remove sale
+                    sales.splice(saleIndex, 1);
+                    saveData();
+                    showToast('Đã hủy đơn hàng và hoàn trả tồn kho!');
+                    renderAll();
+                }
+            }
+        }
+
+        // Reset all system data to 0
+        function resetAllData() {
+            if (confirm("CẢNH BÁO: Hành động này sẽ xóa sạch tất cả sản phẩm, dịch vụ, lịch sử bán hàng và reset mọi số liệu về số 0. Bạn có chắc chắn muốn tiếp tục?")) {
+                localStorage.removeItem('items');
+                localStorage.removeItem('sales');
+                items = [];
+                sales = [];
+                resetCart();
+                saveData();
+                showToast('Đã reset toàn bộ số liệu về 0!', 'success');
+                renderAll();
+            }
+        }
+
+        // ==================== RENDERING UTILITIES ====================
+
+        // Render Dashboard figures
+        function renderDashboard() {
+            const now = new Date();
+            const currentMonth = now.getMonth() + 1;
+            const currentYear = now.getFullYear();
+            
+            let monthlyRevenue = 0;
+            let monthlyProfit = 0;
+            let productsSold = 0;
+            let combosSold = 0;
+            let orders = 0;
+
+            sales.forEach(sale => {
+                const parts = sale.date.split('/');
+                if (parts.length < 3) return;
+                const month = parseInt(parts[1]);
+                const year = parseInt(parts[2]);
+
+                if (month === currentMonth && year === currentYear) {
+                    monthlyRevenue += sale.revenue;
+                    monthlyProfit += sale.profit;
+                    orders += 1;
+                    if (sale.type === 'Sản phẩm') {
+                        productsSold += sale.qty;
+                    } else {
+                        combosSold += sale.qty;
+                    }
+                }
+            });
+
+            // Update DOM element values
+            document.getElementById('dash-revenue').innerText = formatVNĐ(monthlyRevenue);
+            document.getElementById('dash-profit').innerText = formatVNĐ(monthlyProfit);
+            document.getElementById('dash-products-sold').innerText = productsSold;
+            document.getElementById('dash-combos-sold').innerText = combosSold;
+            document.getElementById('dash-orders').innerText = orders + ' đơn';
+
+            // Calculate profit margin percentage
+            const profitMargin = monthlyRevenue > 0 ? Math.round((monthlyProfit / monthlyRevenue) * 100) : 0;
+            document.getElementById('dash-profit-margin').innerText = profitMargin + '% Biên độ lợi nhuận';
+            
+            // Sub revenue compare label
+            const subEl = document.getElementById('dash-revenue-sub');
+            if (monthlyRevenue === 0) {
+                subEl.innerText = "Chưa có doanh thu tháng này";
+            } else {
+                subEl.innerText = "Đang tăng trưởng tốt";
+            }
+        }
+
+        // Render Product & Services list in items tab
+        function renderProductsList() {
+            const listEl = document.getElementById('items-list');
+            const emptyEl = document.getElementById('empty-state');
+            const countEl = document.getElementById('item-count');
+
+            if (!listEl) return;
+
+            if (items.length > 0) {
+                if (emptyEl) emptyEl.classList.add('hidden');
+                
+                listEl.innerHTML = items.map(item => `
+                    <div class="glass-card p-md rounded-xl shadow-sm border-l-4 ${item.type === 'Dịch vụ' ? 'border-tertiary' : 'border-primary'} animate-fade-in">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <span class="font-label-md text-label-md uppercase tracking-wider ${item.type === 'Dịch vụ' ? 'text-tertiary' : 'text-primary'} font-bold text-[10px]">${item.type}</span>
+                                <h4 class="font-headline-md text-headline-md text-on-surface font-semibold">${item.name}</h4>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-label-md text-label-md text-on-surface-variant text-[10px]">Giá bán</p>
+                                <p class="font-headline-md text-headline-md text-primary font-bold">${formatVNĐ(item.sellingPrice)}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-2 mt-sm pt-sm border-t border-outline-variant/20">
+                            <div class="text-center border-r border-outline-variant/10">
+                                <p class="font-label-md text-label-md text-outline text-[10px]">Lợi nhuận</p>
+                                <p class="font-body-md font-semibold text-secondary">${formatVNĐ(item.profit)}</p>
+                            </div>
+                            <div class="text-center border-r border-outline-variant/10">
+                                <p class="font-label-md text-label-md text-outline text-[10px]">Tồn kho</p>
+                                <p class="font-body-md text-on-surface-variant font-bold">${item.stock === 'N/A' ? 'Vô hạn' : item.stock}</p>
+                            </div>
+                            <div class="flex justify-end items-center">
+                                <button onclick="deleteItem(${item.id})" class="text-error p-2 hover:bg-error-container/20 rounded-full transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                listEl.innerHTML = '';
+                if (emptyEl) {
+                    emptyEl.classList.remove('hidden');
+                    listEl.appendChild(emptyEl);
+                }
+            }
+
+            if (countEl) countEl.innerText = `${items.length} mục`;
+        }
+
+        // Render Sales items list in sales catalog container
+        function renderSalesCatalog() {
+            const listEl = document.getElementById('sales-catalog-list');
+            if (!listEl) return;
+
+            // Filter items based on selected tab
+            const filteredItems = items.filter(item => {
+                if (currentSalesFilter === 'all') return true;
+                return item.type === currentSalesFilter;
+            });
+
+            if (filteredItems.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 text-on-surface-variant font-body-md">
+                        Chưa có mặt hàng nào khớp danh mục.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filteredItems.map(item => {
+                const qtySelected = cart[item.id] || 0;
+                const isProduct = item.type === 'Sản phẩm';
+                const isOutOfStock = isProduct && item.stock <= 0;
+                
+                return `
+                    <div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-colors">
+                        <div class="flex flex-col">
+                            <span class="font-body-lg font-semibold text-on-surface">${item.name}</span>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="text-label-md text-primary font-bold text-xs">${formatVNĐ(item.sellingPrice)}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full ${isProduct ? 'bg-primary-container/20 text-primary' : 'bg-tertiary-container/20 text-tertiary'} font-bold">
+                                    ${isProduct ? `Kho: ${item.stock}` : 'Dịch vụ'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="adjustCartQty(${item.id}, -1)" class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary-container/20 transition-all font-bold">
+                                <span class="material-symbols-outlined text-sm">remove</span>
+                            </button>
+                            <span class="font-headline-md w-6 text-center font-bold text-on-surface">${qtySelected}</span>
+                            <button onclick="adjustCartQty(${item.id}, 1)" ${isOutOfStock ? 'disabled' : ''} class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary/90 transition-all font-bold ${isOutOfStock ? 'opacity-40 cursor-not-allowed' : ''}">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Today's sales lists
+        function renderTodaySales() {
+            const listEl = document.getElementById('today-sales-list');
+            const emptyEl = document.getElementById('sales-empty-state');
+            const countEl = document.getElementById('sales-count');
+            const revEl = document.getElementById('today-revenue');
+            const profEl = document.getElementById('today-profit');
+
+            if (!listEl) return;
+
+            const today = new Date().toLocaleDateString('vi-VN');
+            const todaySales = sales.filter(s => s.date === today);
+
+            let todayRevenue = 0;
+            let todayProfit = 0;
+
+            todaySales.forEach(s => {
+                todayRevenue += s.revenue;
+                todayProfit += s.profit;
+            });
+
+            if (revEl) revEl.innerText = formatVNĐ(todayRevenue);
+            if (profEl) profEl.innerText = formatVNĐ(todayProfit);
+            if (countEl) countEl.innerText = `${todaySales.length} đơn`;
+
+            if (todaySales.length > 0) {
+                if (emptyEl) emptyEl.style.display = 'none';
+                
+                listEl.innerHTML = todaySales.map(sale => `
+                    <div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant/20 flex justify-between items-center animate-fade-in hover:border-error-container">
+                        <div class="flex gap-3 items-center">
+                            <div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-[20px]">receipt</span>
+                            </div>
+                            <div>
+                                <p class="font-body-lg font-semibold text-on-surface leading-tight">${sale.name}</p>
+                                <p class="font-label-md text-label-md text-on-surface-variant text-[10px]">
+                                    Số lượng: ${sale.qty} • ${sale.time}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="text-right">
+                                <p class="font-body-lg text-body-lg text-primary font-bold">+${formatVNĐ(sale.revenue)}</p>
+                            </div>
+                            <button onclick="deleteSale(${sale.id})" class="text-error/60 hover:text-error p-1 hover:bg-error-container/20 rounded-full transition-colors" title="Hủy đơn hàng">
+                                <span class="material-symbols-outlined text-[18px]">close</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                listEl.innerHTML = '';
+                if (emptyEl) {
+                    emptyEl.style.display = 'block';
+                    listEl.appendChild(emptyEl);
+                }
+            }
+        }
+
+        // Render History aggregated performance data
+        function renderHistoryPage() {
+            const totalRevEl = document.getElementById('history-total-revenue');
+            const totalProfEl = document.getElementById('history-total-profit');
+            const listEl = document.getElementById('history-months-list');
+
+            if (!listEl) return;
+
+            let totalRev = 0;
+            let totalProf = 0;
+
+            // Monthly aggregation dictionary
+            const monthsData = {};
+
+            sales.forEach(sale => {
+                totalRev += sale.revenue;
+                totalProf += sale.profit;
+
+                // Group by month
+                const parts = sale.date.split('/');
+                if (parts.length < 3) return;
+                const month = parseInt(parts[1]);
+                const year = parseInt(parts[2]);
+                const key = `${month}/${year}`;
+
+                if (!monthsData[key]) {
+                    monthsData[key] = {
+                        month: month,
+                        year: year,
+                        revenue: 0,
+                        profit: 0,
+                        orders: 0,
+                        qtySold: 0
+                    };
+                }
+                monthsData[key].revenue += sale.revenue;
+                monthsData[key].profit += sale.profit;
+                monthsData[key].orders += 1;
+                monthsData[key].qtySold += sale.qty;
+            });
+
+            if (totalRevEl) totalRevEl.innerText = formatVNĐ(totalRev);
+            if (totalProfEl) totalProfEl.innerText = formatVNĐ(totalProf);
+
+            const sortedMonths = Object.values(monthsData).sort((a, b) => b.year - a.year || b.month - a.month);
+
+            if (sortedMonths.length > 0) {
+                listEl.innerHTML = sortedMonths.map(data => `
+                    <div class="bg-white p-md rounded-xl border border-outline-variant/20 custom-shadow transition-all hover:border-primary/30 animate-fade-in">
+                        <div class="flex justify-between items-start mb-sm">
+                            <div>
+                                <h4 class="font-headline-md text-headline-md text-on-surface font-bold text-base">Tháng ${data.month}, ${data.year}</h4>
+                                <p class="text-label-md font-label-md text-on-surface-variant text-[11px]">
+                                    Lợi nhuận ròng: ${formatVNĐ(data.profit)}
+                                </p>
+                            </div>
+                            <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg font-bold text-[10px]">
+                                ${Math.round((data.profit / (data.revenue || 1)) * 100)}% Biên độ
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-y-2 gap-x-gutter mt-sm pt-sm border-t border-outline-variant/10 text-xs">
+                            <div class="flex flex-col">
+                                <span class="text-label-md font-label-md text-outline uppercase text-[9px] tracking-wider">Doanh thu</span>
+                                <span class="font-body-lg text-body-lg text-primary font-bold text-sm">${formatVNĐ(data.revenue)}</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-label-md font-label-md text-outline uppercase text-[9px] tracking-wider">Đơn hàng</span>
+                                <span class="font-body-lg text-body-lg text-on-surface font-semibold text-sm">${data.orders} đơn</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-label-md font-label-md text-outline uppercase text-[9px] tracking-wider">Sản phẩm/Dịch vụ</span>
+                                <span class="font-body-lg text-body-lg text-on-surface text-sm font-semibold">${data.qtySold} ca/mục</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 opacity-60 bg-white rounded-xl border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-4xl mb-2 text-outline">history</span>
+                        <p class="font-body-md font-semibold">Chưa có lịch sử doanh thu nào</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Unified rendering manager
+        function renderAll() {
+            renderDashboard();
+            renderProductsList();
+            renderSalesCatalog();
+            renderTodaySales();
+            renderHistoryPage();
+        }
+
+        // Custom Toast Notification popup
+        function showToast(message, type = 'success') {
+            const existing = document.querySelector('.custom-toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `custom-toast fixed top-5 left-1/2 transform -translate-x-1/2 px-4 py-2.5 rounded-full shadow-lg z-[100] transition-all duration-300 transform -translate-y-2 opacity-0 flex items-center gap-2 border text-xs font-semibold ${
+                type === 'success' 
+                    ? 'bg-secondary-container text-on-secondary-container border-secondary/20' 
+                    : 'bg-error-container text-on-error-container border-error/20'
+            }`;
+            toast.innerHTML = `
+                <span class="material-symbols-outlined text-[16px]">${type === 'success' ? 'check_circle' : 'error'}</span>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('-translate-y-2', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            }, 50);
+
+            // Animate out
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('-translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // Initialize state on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            setRandomQuote();
+            updateDates();
+            resetCart();
+            renderAll();
+        });
+    </script>
+</body>
+
+</html>
